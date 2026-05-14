@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HQC404 — Chapitre 1 : Guide d'autoévaluation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ── VARIABLES ── */
+:root {
+  --ink:       #1c2b3a;
+  --ink-soft:  #4a5e6d;
+  --ink-muted: #8095a3;
+  --paper:     #f7f5f0;
+  --paper-alt: #efecea;
+  --rule:      #dbd7d0;
+  --accent:    #2e6da4;
+  --accent-dk: #1d4f78;
+  --accent-lt: #d4e6f5;
+  --warn:      #c0392b;
+  --success:   #1e7e5a;
+  --unit-bar:  #2e4a6b;
+  --radius:    5px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Source Sans 3', sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+/* ── SCREEN HEADER ── */
+.screen-header {
+  background: var(--ink);
+  padding: 24px 32px 18px;
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.22);
+}
+.screen-header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 2px;
+}
+.screen-header .subtitle {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-weight: 300;
+}
+.header-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.btn {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 7px 18px;
+  border-radius: 3px;
+  cursor: pointer;
+  border: none;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: all 0.15s;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: var(--accent-dk); }
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-muted);
+  border: 1px solid #3a4e5e;
+}
+.btn-ghost:hover { color: #fff; border-color: #7a8e9e; }
+
+.counter {
+  margin-left: auto;
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  font-weight: 300;
+}
+.counter span {
+  color: var(--warn);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ── PROGRESS ── */
+.progress-bar {
+  height: 3px;
+  background: #2a3d50;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+
+.intro {
+  background: var(--accent-lt);
+  border-left: 3px solid var(--accent);
+  padding: 12px 16px;
+  border-radius: 0 var(--radius) var(--radius) 0;
+  margin-bottom: 28px;
+  font-size: 0.88rem;
+  color: var(--accent-dk);
+  line-height: 1.55;
+}
+.intro strong { font-weight: 600; }
+
+/* ── UNIT ── */
+.unit {
+  margin-bottom: 14px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+.unit-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 16px;
+  background: var(--unit-bar);
+  cursor: pointer;
+  user-select: none;
+}
+.unit-header:hover { background: #243e5a; }
+.unit-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 0.97rem;
+  font-weight: 400;
+  color: #fff;
+  flex: 1;
+}
+.unit-count {
+  font-size: 0.72rem;
+  background: rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.75);
+  border-radius: 10px;
+  padding: 2px 10px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.unit-chevron {
+  color: rgba(255,255,255,0.5);
+  font-size: 0.8rem;
+  transition: transform 0.2s;
+}
+.unit.open .unit-chevron { transform: rotate(180deg); }
+.unit-body { display: none; }
+.unit.open .unit-body { display: block; }
+
+/* ── SECTION ── */
+.section {
+  border-bottom: 1px solid var(--paper-alt);
+}
+.section:last-child { border-bottom: none; }
+.section-label {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding: 8px 16px 4px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* ── CHECK ITEM ── */
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 9px 16px;
+  border-bottom: 1px solid #f0ede8;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.check-item:last-child { border-bottom: none; }
+.check-item:hover { background: #faf8f5; }
+.check-item.checked { background: #fff8f7; }
+
+.check-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  margin-top: 3px;
+  accent-color: var(--warn);
+  cursor: pointer;
+}
+.check-item label {
+  font-size: 0.875rem;
+  line-height: 1.55;
+  cursor: pointer;
+  color: var(--ink);
+  flex: 1;
+}
+.check-item.checked label {
+  color: var(--warn);
+}
+.priority-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.badge-essentiel {
+  background: #fdecea;
+  color: var(--warn);
+}
+.badge-secondaire {
+  background: #edf4fb;
+  color: var(--accent);
+}
+
+/* ══════════════════════════════════
+   PRINT / PDF STYLES
+══════════════════════════════════ */
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  body {
+    background: #fff;
+    font-size: 10.5pt;
+    color: #000;
+  }
+
+  .screen-header,
+  .progress-bar,
+  .intro,
+  .unit-header,
+  .section-label,
+  .check-item,
+  .priority-badge { display: none !important; }
+
+  .main { padding: 0; max-width: 100%; }
+  .unit { border: none; box-shadow: none; margin-bottom: 0; }
+  .unit-body { display: block !important; }
+
+  /* Only show note tables/rows for checked items */
+  .note-table { display: none; }
+  .note-table:has(.note-row.to-print) { display: table !important; }
+  .note-row { display: none; }
+  .note-row.to-print { display: table-row !important; }
+
+  .pdf-header {
+    display: block !important;
+    margin-bottom: 18pt;
+  }
+  .pdf-unit-title {
+    display: block !important;
+    font-family: 'Playfair Display', serif;
+    font-size: 12pt;
+    font-weight: 600;
+    color: #1c2b3a;
+    padding: 6pt 0 3pt;
+    border-bottom: 1.5pt solid #2e4a6b;
+    margin-bottom: 4pt;
+    page-break-after: avoid;
+  }
+  .pdf-section-label {
+    display: block !important;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #666;
+    margin: 8pt 0 2pt;
+    page-break-after: avoid;
+  }
+
+  /* PDF note table */
+  .note-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 4pt;
+    page-break-inside: avoid;
+  }
+  .note-table td {
+    padding: 5pt 7pt;
+    vertical-align: top;
+    border: 0.5pt solid #ccc;
+    font-size: 9.5pt;
+    line-height: 1.45;
+  }
+  .note-table td.col-enonce {
+    width: 35%;
+    background: #f5f5f5;
+    font-style: italic;
+    color: #333;
+  }
+  .note-table td.col-note {
+    width: 65%;
+    color: #111;
+  }
+
+  @page {
+    size: letter;
+    margin: 18mm 15mm 18mm 15mm;
+  }
+}
+
+/* Hidden in screen mode */
+.pdf-header,
+.pdf-unit-title,
+.pdf-section-label,
+.note-table { display: none; }
+
+</style>
+</head>
+<body>
+
+<!-- ══ SCREEN HEADER ══ -->
+<header class="screen-header">
+  <h1>Chapitre 1 — La formation du régime fédéral canadien (1840-1896)</h1>
+  <p class="subtitle">HQC404 · Histoire du Québec et du Canada · 4e secondaire</p>
+  <div class="header-actions">
+    <button class="btn btn-primary" onclick="generatePDF()">📄 Générer mon guide d'étude</button>
+    <button class="btn btn-ghost" onclick="resetAll()">Réinitialiser</button>
+    <div class="counter">Lacunes identifiées : <span id="count">0</span></div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+<!-- ══ MAIN ══ -->
+<main class="main">
+
+  <div class="intro">
+    <strong>Comment utiliser ce guide :</strong> Lis chaque énoncé. Si tu ne maîtrises pas la notion, <strong>coche la case</strong>. Une fois ta lecture terminée, clique sur <em>Générer mon guide d'étude</em> pour obtenir un document PDF contenant seulement la matière à revoir.
+  </div>
+
+  <!-- ══════════════════════════
+       PDF HEADER (print only)
+  ══════════════════════════ -->
+  <div class="pdf-header">
+    <div style="font-family:'Playfair Display',serif; font-size:16pt; font-weight:600; color:#1c2b3a; margin-bottom:4pt;">
+      Guide d'étude personnalisé — Chapitre 1
+    </div>
+    <div style="font-size:9.5pt; color:#555; margin-bottom:2pt;">
+      La formation du régime fédéral canadien (1840-1896)
+    </div>
+    <div style="font-size:9pt; color:#888; border-bottom:1pt solid #ccc; padding-bottom:6pt; margin-bottom:12pt;">
+      HQC404 · Histoire du Québec et du Canada · 4e secondaire · Notions à revoir
+    </div>
+  </div>
+
+  <!-- ══════════════════════════
+       UNITS
+  ══════════════════════════ -->
+
+  <!-- 1.1 -->
+  <div class="unit open" id="u1">
+    <div class="unit-header" onclick="toggleUnit('u1')">
+      <span class="unit-title">Unité 1.1 — L'Acte d'Union de 1840</span>
+      <span class="unit-count" id="c-u1">0 / 14</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.1 — L'Acte d'Union de 1840</div>
+
+      <div class="section">
+        <div class="section-label">Contexte sociopolitique et économique</div>
+        <div class="pdf-section-label">Contexte sociopolitique et économique</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les Rébellions de 1837-1838 et pourquoi elles ont échoué</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les Rébellions de 1837-1838 et pourquoi elles ont échoué</td><td class="col-note">Les Rébellions de 1837-1838 sont des soulèvements contre le pouvoir colonial britannique, surtout au Bas-Canada. Elles s'expliquent par les tensions politiques, le refus d'accorder un véritable gouvernement responsable et les frustrations envers le pouvoir du gouverneur. Elles échouent parce que les Patriotes sont mal armés, divisés et rapidement réprimés par l'armée britannique. Leur échec mène au rapport Durham.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais qui est Lord Durham et quel était son rôle dans la colonie</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui est Lord Durham et quel était son rôle dans la colonie</td><td class="col-note">Lord Durham est envoyé par Londres après les Rébellions pour enquêter sur les causes des troubles. Il rédige le rapport Durham, qui influence directement l'Acte d'Union. Ses conclusions expliquent les tensions par la coexistence de deux groupes nationaux et par l'absence de gouvernement responsable.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je connais les principales recommandations du rapport Durham</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je connais les principales recommandations du rapport Durham</td><td class="col-note">Le rapport Durham recommande d'unir le Bas-Canada et le Haut-Canada, d'assimiler les Canadiens français à la culture britannique, et d'instaurer le gouvernement responsable (cette dernière recommandation n'est pas appliquée en 1840). L'Acte d'Union reprend surtout l'union et l'objectif d'assimilation.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les Britanniques voulaient assimiler les Canadiens français</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les Britanniques voulaient assimiler les Canadiens français</td><td class="col-note">Les autorités britanniques pensent que la coexistence de deux groupes nationaux cause les tensions. En assimilant les Canadiens français, elles espèrent réduire l'opposition politique. L'union doit aussi placer les Canadiens français en minorité à long terme pour affaiblir leur poids politique et culturel.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Structure politique</div>
+        <div class="pdf-section-label">Structure politique</div>
+        <div class="check-item"><input type="checkbox"><label>Je connais le nom de la nouvelle colonie formée en 1840</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je connais le nom de la nouvelle colonie formée en 1840</td><td class="col-note">L'Acte d'Union crée la Province du Canada, qui réunit le Bas-Canada et le Haut-Canada sous une même assemblée législative. Ce nom marque le passage à une union législative.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais combien de députés chaque région avait à la nouvelle Assemblée législative</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais combien de députés chaque région avait à la nouvelle Assemblée législative</td><td class="col-note">Chaque région obtient 42 députés, même si le Bas-Canada est plus peuplé. Cette égalité réduit le poids politique des Canadiens français et fait partie des mécanismes qui rendent l'Acte d'Union défavorable au Bas-Canada.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi cette représentation égale désavantageait les Canadiens français</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi cette représentation égale désavantageait les Canadiens français</td><td class="col-note">La représentation égale désavantage les Canadiens français parce que le Bas-Canada est plus peuplé que le Haut-Canada. Normalement une population plus nombreuse devrait avoir plus de députés. En limitant le nombre de représentants, Londres favorise l'objectif d'assimilation et permet aux anglophones de mieux contrôler l'assemblée.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je connais la langue officielle imposée par l'Acte d'Union</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je connais la langue officielle imposée par l'Acte d'Union</td><td class="col-note">L'Acte d'Union impose l'anglais comme seule langue officielle du parlement. Le français perd son statut dans les institutions politiques. Cette mesure s'inscrit dans la volonté d'assimiler les Canadiens français.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Dispositions administratives</div>
+        <div class="pdf-section-label">Dispositions administratives</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais comment les dettes des deux colonies ont été fusionnées et qui en était désavantagé</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment les dettes des deux colonies ont été fusionnées et qui en était désavantagé</td><td class="col-note">Les dettes du Bas-Canada et du Haut-Canada sont fusionnées dans un budget commun. Or le Haut-Canada avait une dette beaucoup plus élevée. Le Bas-Canada se retrouve donc à partager une dette qu'il n'a pas principalement contractée, ce qui est perçu comme une injustice envers les Canadiens français.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quels pouvoirs conservait le gouverneur général</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quels pouvoirs conservait le gouverneur général</td><td class="col-note">Même après l'Acte d'Union, le gouverneur général représente la Couronne britannique, nomme les ministres et peut refuser certaines décisions de l'Assemblée. Le pouvoir réel n'est donc pas entièrement entre les mains des élus, ce qui explique pourquoi les réformistes continuent de réclamer un gouvernement responsable.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi la responsabilité ministérielle n'a pas été accordée en 1840</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi la responsabilité ministérielle n'a pas été accordée en 1840</td><td class="col-note">Londres refuse le gouvernement responsable en 1840 parce qu'elle veut garder le contrôle politique de la colonie après les Rébellions. Elle craint qu'un gouvernement contrôlé par les élus redonne trop de pouvoir aux réformistes. Les tensions politiques se prolongent jusqu'en 1848.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Territoire de la Province du Canada</div>
+        <div class="pdf-section-label">Territoire de la Province du Canada</div>
+        <div class="check-item"><input type="checkbox"><label>Je peux nommer les deux colonies fusionnées par l'Acte d'Union</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je peux nommer les deux colonies fusionnées par l'Acte d'Union</td><td class="col-note">L'Acte d'Union fusionne le Bas-Canada (territoire francophone de la vallée du Saint-Laurent) et le Haut-Canada (surtout anglophone) pour créer la Province du Canada. C'est une base nécessaire pour comprendre toute la période 1840-1867.</td></tr></table>
+      </div>
+    </div><!-- /unit-body -->
+  </div><!-- /u1 -->
+
+  <!-- 1.2 -->
+  <div class="unit" id="u2">
+    <div class="unit-header" onclick="toggleUnit('u2')">
+      <span class="unit-title">Unité 1.2 — Le gouvernement responsable</span>
+      <span class="unit-count" id="c-u2">0 / 11</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.2 — Le gouvernement responsable</div>
+
+      <div class="section">
+        <div class="section-label">Alliance des Réformistes</div>
+        <div class="pdf-section-label">Alliance des Réformistes</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais qui sont La Fontaine et Baldwin et pourquoi ils se sont alliés</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui sont La Fontaine et Baldwin et pourquoi ils se sont alliés</td><td class="col-note">Louis-Hippolyte La Fontaine (Bas-Canada) et Robert Baldwin (Haut-Canada) s'allient pour obtenir un gouvernement responsable. Leur alliance montre que des francophones et des anglophones peuvent collaborer autour d'un objectif commun. Elle est centrale dans l'obtention du gouvernement responsable en 1848.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que voulaient les réformistes</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que voulaient les réformistes</td><td class="col-note">Les réformistes veulent que le gouvernement soit dirigé par des ministres ayant la confiance des députés élus. Ils souhaitent limiter le pouvoir du gouverneur et rendre l'administration plus démocratique. Leur principale revendication est le gouvernement responsable.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais en quelle année le gouvernement responsable a été obtenu</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais en quelle année le gouvernement responsable a été obtenu</td><td class="col-note">Le gouvernement responsable est obtenu en 1848. Cette date marque un tournant politique important : le gouverneur accepte désormais de choisir des ministres qui ont l'appui de la majorité des députés.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Fonctionnement du gouvernement responsable</div>
+        <div class="pdf-section-label">Fonctionnement du gouvernement responsable</div>
+        <div class="check-item"><input type="checkbox"><label>Je suis capable d'expliquer ce qu'est un gouvernement responsable</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je suis capable d'expliquer ce qu'est un gouvernement responsable</td><td class="col-note">Un gouvernement responsable signifie que les ministres doivent avoir la confiance de la majorité des députés élus. Si le gouvernement perd cette confiance, il doit démissionner ou déclencher une élection. C'est une étape vers un fonctionnement plus démocratique.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais qui choisit les ministres dans un gouvernement responsable</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui choisit les ministres dans un gouvernement responsable</td><td class="col-note">Les ministres sont choisis parmi les personnes capables d'obtenir l'appui de la majorité à l'Assemblée. Le gouverneur nomme officiellement, mais doit respecter la volonté des élus. Ce mécanisme réduit le pouvoir personnel du gouverneur.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qui arrive si le gouvernement perd la confiance de la Chambre</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qui arrive si le gouvernement perd la confiance de la Chambre</td><td class="col-note">Si le gouvernement perd la confiance de la Chambre, il doit démissionner ou demander la tenue d'une élection. Ce mécanisme force les ministres à tenir compte de la majorité des députés élus.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je connais les lois importantes adoptées par le gouvernement Baldwin-La Fontaine</label><span class="priority-badge badge-secondaire">Secondaire</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je connais les lois importantes adoptées par le gouvernement Baldwin-La Fontaine</td><td class="col-note">Le gouvernement Baldwin-La Fontaine adopte notamment le bill des indemnités, qui vise à indemniser les personnes ayant subi des pertes lors des Rébellions. Ce projet provoque la colère des tories et mène à l'incendie du parlement de Montréal en 1849.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi l'incendie du parlement de Montréal (1849) a eu lieu</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi l'incendie du parlement de Montréal (1849) a eu lieu</td><td class="col-note">L'incendie survient après l'adoption du bill des indemnités. Des tories anglophones s'y opposent violemment, y voyant une récompense pour les anciens rebelles. Leur colère dégénère en incendie. L'événement illustre les tensions entre réformistes et conservateurs.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Instabilité ministérielle</div>
+        <div class="pdf-section-label">Instabilité ministérielle</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le principe de double majorité</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le principe de double majorité</td><td class="col-note">La double majorité signifie qu'un gouvernement doit obtenir l'appui de la majorité des députés du Bas-Canada ET de la majorité des députés du Haut-Canada. Ce principe cherche à tenir compte des deux sections de la colonie, mais rend la formation de gouvernements stables très difficile.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi la double majorité causait des blocages politiques</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi la double majorité causait des blocages politiques</td><td class="col-note">Un gouvernement peut être appuyé par une section de la colonie mais rejeté par l'autre. Les intérêts du Bas-Canada et du Haut-Canada ne sont pas toujours les mêmes. Cette situation complique l'adoption des lois et fragilise les gouvernements, contribuant à l'instabilité ministérielle.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je suis capable d'expliquer ce qu'est l'instabilité ministérielle</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je suis capable d'expliquer ce qu'est l'instabilité ministérielle</td><td class="col-note">L'instabilité ministérielle désigne la difficulté à maintenir un gouvernement en place. Les gouvernements se succèdent rapidement parce qu'ils perdent la confiance des députés ou n'arrivent pas à obtenir une double majorité. Cette inefficacité devient une des raisons qui poussent à envisager une fédération.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.3 -->
+  <div class="unit" id="u3">
+    <div class="unit-header" onclick="toggleUnit('u3')">
+      <span class="unit-title">Unité 1.3 — L'influence de l'Église catholique</span>
+      <span class="unit-count" id="c-u3">0 / 10</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.3 — L'influence de l'Église catholique</div>
+
+      <div class="section">
+        <div class="section-label">Ultramontanisme</div>
+        <div class="pdf-section-label">Ultramontanisme</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est l'ultramontanisme</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est l'ultramontanisme</td><td class="col-note">L'ultramontanisme est un courant religieux qui affirme la supériorité de l'autorité de l'Église (surtout du pape) sur les idées libérales modernes. Au Québec, il défend une Église très présente dans la société, valorisant l'obéissance, la religion, la famille et la tradition.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais qui est Mgr Bourget et quel rôle il a joué</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui est Mgr Bourget et quel rôle il a joué</td><td class="col-note">Mgr Ignace Bourget est évêque de Montréal et figure centrale de l'ultramontanisme. Il encourage le développement des communautés religieuses et renforce l'influence de l'Église dans l'éducation, la santé et la vie sociale. Il s'oppose aux idées libérales des intellectuels de l'époque.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quels domaines l'Église contrôlait (éducation, santé, etc.)</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quels domaines l'Église contrôlait (éducation, santé, etc.)</td><td class="col-note">L'Église catholique joue un rôle majeur dans l'éducation, la santé, l'assistance sociale et les œuvres de charité. Prêtres, frères et communautés religieuses féminines dirigent écoles, hôpitaux, hospices et institutions sociales. Cette présence lui donne une influence considérable sur la vie quotidienne.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Anticléricalisme</div>
+        <div class="pdf-section-label">Anticléricalisme</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est l'anticléricalisme</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est l'anticléricalisme</td><td class="col-note">L'anticléricalisme est une opposition à l'influence excessive du clergé dans la société et la politique. Les anticléricaux défendent souvent des idées libérales comme la liberté de pensée et la séparation entre religion et vie publique. Ce courant s'oppose directement à l'ultramontanisme.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est l'Institut canadien de Montréal et qui le fréquentait</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est l'Institut canadien de Montréal et qui le fréquentait</td><td class="col-note">L'Institut canadien de Montréal est un lieu de discussion et de débat fréquenté par des intellectuels et des libéraux qui défendent la liberté de pensée. L'Église le critique parce qu'elle juge certaines lectures dangereuses pour la foi. Il illustre l'opposition entre libéralisme et ultramontanisme.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je suis capable de comparer l'ultramontanisme et l'anticléricalisme</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je suis capable de comparer l'ultramontanisme et l'anticléricalisme</td><td class="col-note">L'ultramontanisme veut une Église forte et au cœur de la société. L'anticléricalisme veut limiter l'influence du clergé et défendre la liberté de pensée. Cette opposition illustre un grand débat idéologique du 19e siècle au Québec.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Nationalisme de survivance</div>
+        <div class="pdf-section-label">Nationalisme de survivance</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le nationalisme de survivance</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le nationalisme de survivance</td><td class="col-note">Le nationalisme de survivance est centré sur la protection de la langue française, de la religion catholique, des traditions et de la famille. Il se développe après l'Acte d'Union pour préserver l'identité canadienne-française. L'Église en devient l'un des principaux défenseurs.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi ce courant est apparu après le rapport Durham</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi ce courant est apparu après le rapport Durham</td><td class="col-note">Le rapport Durham recommande l'assimilation, menaçant l'identité collective des Canadiens français. Sans assez de pouvoir politique pour s'opposer directement, ils adoptent une stratégie de protection culturelle basée sur la religion, la langue et les institutions sociales.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Dualisme confessionnel des institutions sociales</div>
+        <div class="pdf-section-label">Dualisme confessionnel des institutions sociales</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le dualisme confessionnel</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le dualisme confessionnel</td><td class="col-note">Le dualisme confessionnel signifie que les institutions sociales sont divisées selon la religion. Catholiques et protestants ont leurs propres réseaux d'écoles, d'hôpitaux et d'œuvres sociales. Cette organisation donne un rôle central aux Églises dans la vie collective.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quelles institutions sociales étaient gérées par l'Église</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quelles institutions sociales étaient gérées par l'Église</td><td class="col-note">L'Église gère ou influence les écoles, hôpitaux, orphelinats, hospices et services d'aide aux pauvres. Les communautés religieuses féminines jouent un rôle très important. Cette présence permet à l'Église de soutenir la population tout en transmettant ses valeurs.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.4 -->
+  <div class="unit" id="u4">
+    <div class="unit-header" onclick="toggleUnit('u4')">
+      <span class="unit-title">Unité 1.4 — L'économie coloniale</span>
+      <span class="unit-count" id="c-u4">0 / 13</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.4 — L'économie coloniale</div>
+
+      <div class="section">
+        <div class="section-label">Économie coloniale — Libre-échange</div>
+        <div class="pdf-section-label">Économie coloniale — Libre-échange</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le protectionnisme et comment il aidait les colonies</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le protectionnisme et comment il aidait les colonies</td><td class="col-note">Le protectionnisme protège certains produits par des tarifs ou des avantages commerciaux. Dans l'Empire britannique, les colonies profitent de tarifs préférentiels qui facilitent la vente de leurs produits à la métropole (notamment le bois). Cette politique crée une relation économique privilégiée avec le Royaume-Uni.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi l'adoption du libre-échange par le Royaume-Uni a nui à l'économie canadienne</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi l'adoption du libre-échange par le Royaume-Uni a nui à l'économie canadienne</td><td class="col-note">Le libre-échange supprime les avantages accordés aux produits coloniaux sur le marché britannique. Les producteurs canadiens font face à une concurrence plus forte. Cette situation encourage la colonie à développer ses propres réseaux commerciaux et à se tourner vers les États-Unis.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Économie coloniale — Traité de réciprocité</div>
+        <div class="pdf-section-label">Économie coloniale — Traité de réciprocité</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le traité de réciprocité et quand il a été signé</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le traité de réciprocité et quand il a été signé</td><td class="col-note">Le traité de réciprocité (1854) est une entente commerciale entre les colonies britanniques d'Amérique du Nord et les États-Unis. Il permet la circulation de certains produits naturels (bois, poisson, céréales) sans droits de douane et montre la montée des liens économiques avec les États-Unis.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi le traité a été annulé en 1866 et quelles en ont été les conséquences</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi le traité a été annulé en 1866 et quelles en ont été les conséquences</td><td class="col-note">Les États-Unis mettent fin au traité en 1866 dans un contexte de tensions après la guerre de Sécession. Cette annulation fragilise les échanges et alimente l'idée de créer un marché intérieur entre les colonies. Elle devient un des facteurs économiques qui favorisent la fédération.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Affaires indiennes</div>
+        <div class="pdf-section-label">Affaires indiennes</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la commission Bagot et ce qu'elle a recommandé</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la commission Bagot et ce qu'elle a recommandé</td><td class="col-note">La commission Bagot étudie la situation des Premières Nations et recommande des politiques pour mieux contrôler et assimiler les populations autochtones, notamment la création de réserves. Elle s'inscrit dans une politique de dépossession et d'assimilation.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi la colonisation et l'industrie forestière menaçaient les Premières Nations</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi la colonisation et l'industrie forestière menaçaient les Premières Nations</td><td class="col-note">La colonisation et l'industrie forestière occupent des territoires utilisés par les Premières Nations pour la chasse, la pêche et les déplacements. L'exploitation du bois transforme les milieux naturels et réduit l'accès aux ressources, fragilisant les modes de vie traditionnels.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quel rôle les communautés religieuses jouaient auprès des Autochtones</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quel rôle les communautés religieuses jouaient auprès des Autochtones</td><td class="col-note">Les communautés religieuses établissent des missions pour convertir les Autochtones au christianisme et transformer leurs modes de vie. Elles participent à l'éducation et à l'encadrement social. Leur action s'inscrit dans une logique d'assimilation culturelle.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les pensionnats autochtones et quel en était l'objectif</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les pensionnats autochtones et quel en était l'objectif</td><td class="col-note">Les pensionnats autochtones séparent des enfants de leur famille pour les éduquer selon les normes eurocanadiennes. L'objectif officiel est l'éducation, mais l'objectif réel est l'assimilation : faire perdre aux enfants leur langue, leur culture et leurs pratiques traditionnelles.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Industrie forestière</div>
+        <div class="pdf-section-label">Industrie forestière</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais quel rôle jouait le port de Québec dans le commerce du bois</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quel rôle jouait le port de Québec dans le commerce du bois</td><td class="col-note">Le port de Québec est un centre majeur d'exportation du bois vers le Royaume-Uni. Le bois coupé dans l'arrière-pays est transporté par les rivières jusqu'au fleuve, puis expédié par bateau. Cette activité illustre le lien entre exploitation des ressources, commerce maritime et marché britannique.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais que le bois était le principal produit d'exportation du Bas-Canada</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais que le bois était le principal produit d'exportation du Bas-Canada</td><td class="col-note">Le bois occupe une place centrale dans l'économie du Bas-Canada. Il est exporté vers le Royaume-Uni et fait travailler bûcherons, draveurs et marchands. Cette industrie contribue à l'accumulation de capitaux et au développement de réseaux de transport.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Exploitations agricoles</div>
+        <div class="pdf-section-label">Exploitations agricoles</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le régime seigneurial</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le régime seigneurial</td><td class="col-note">Le régime seigneurial est un mode d'organisation des terres hérité de la Nouvelle-France. Les terres sont divisées en seigneuries où les censitaires cultivent des lots et doivent des redevances au seigneur. Ce système structure l'agriculture dans la vallée du Saint-Laurent jusqu'à son abolition.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais en quelle année le régime seigneurial a été aboli et pourquoi</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais en quelle année le régime seigneurial a été aboli et pourquoi</td><td class="col-note">Le régime seigneurial est aboli en 1854. Son abolition répond au besoin de moderniser la propriété foncière dans un contexte d'industrialisation et de libéralisme économique. Elle marque le passage vers des rapports de propriété plus modernes.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.5 -->
+  <div class="unit" id="u5">
+    <div class="unit-header" onclick="toggleUnit('u5')">
+      <span class="unit-title">Unité 1.5 — La première phase d'industrialisation</span>
+      <span class="unit-count" id="c-u5">0 / 12</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.5 — La première phase d'industrialisation</div>
+
+      <div class="section">
+        <div class="section-label">Capitalisme industriel</div>
+        <div class="pdf-section-label">Capitalisme industriel</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le capitalisme industriel</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le capitalisme industriel</td><td class="col-note">Le capitalisme industriel est un système où des entrepreneurs investissent des capitaux pour produire en usine et réaliser des profits. Il repose sur la propriété privée, la mécanisation, le salariat et la rentabilité. Il transforme les rapports de travail et accentue les inégalités.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais d'où venaient la plupart des capitaux investis dans les usines</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais d'où venaient la plupart des capitaux investis dans les usines</td><td class="col-note">Les capitaux viennent surtout de marchands et d'hommes d'affaires d'origine britannique établis à Montréal et Québec. Ils utilisent les profits du commerce, du bois ou du transport pour financer des manufactures.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le libéralisme économique et comment il affectait les ouvriers</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le libéralisme économique et comment il affectait les ouvriers</td><td class="col-note">Le libéralisme économique défend que l'État doit intervenir le moins possible dans l'économie. Les salaires et conditions de travail sont laissés aux employeurs. Pour les ouvriers, cela signifie longues heures de travail, bas salaires et peu de protection.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Réseau de transport continental</div>
+        <div class="pdf-section-label">Réseau de transport continental</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les canaux (Lachine, Welland) ont été élargis</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les canaux (Lachine, Welland) ont été élargis</td><td class="col-note">Les canaux sont élargis pour permettre le passage de bateaux plus gros et faciliter le transport des marchandises. Le canal de Lachine contourne les rapides près de Montréal; le canal Welland facilite le passage entre les Grands Lacs. Ces infrastructures réduisent les coûts de transport.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Secteurs de production</div>
+        <div class="pdf-section-label">Secteurs de production</div>
+        <div class="check-item"><input type="checkbox"><label>Je peux nommer les principaux secteurs industriels de la période</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je peux nommer les principaux secteurs industriels de la période</td><td class="col-note">Les premières manufactures se développent dans l'alimentation, le textile, le cuir, le bois et la fabrication de biens courants. Ces industries répondent aux besoins d'une population urbaine croissante et emploient une main-d'œuvre souvent peu qualifiée.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quelles sources d'énergie alimentaient les usines</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quelles sources d'énergie alimentaient les usines</td><td class="col-note">Les usines utilisent d'abord l'énergie hydraulique (cours d'eau), puis de plus en plus la vapeur. La proximité des rivières est importante pour l'implantation des manufactures. Cela explique pourquoi certaines villes industrielles se développent près des cours d'eau.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Division du travail</div>
+        <div class="pdf-section-label">Division du travail</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la division du travail</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la division du travail</td><td class="col-note">La division du travail consiste à séparer la production en tâches simples et répétitives. Chaque ouvrier accomplit une partie précise du processus. Cela permet de produire plus rapidement et à moindre coût, mais rend le travail monotone et réduit l'autonomie des ouvriers.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais comment la mécanisation a changé la façon de produire</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment la mécanisation a changé la façon de produire</td><td class="col-note">La mécanisation remplace une partie du travail manuel par des machines, augmentant la vitesse de production et les quantités fabriquées. Elle transforme le travail des ouvriers qui doivent surveiller ou alimenter les machines. C'est au cœur de la première industrialisation.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Migrations</div>
+        <div class="pdf-section-label">Migrations</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est l'exode rural et pourquoi il s'est produit</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est l'exode rural et pourquoi il s'est produit</td><td class="col-note">L'exode rural est le départ des habitants des campagnes vers les villes. Il s'explique par le manque de terres, la croissance de la population rurale, l'épuisement de certaines terres et l'attrait des emplois industriels. Ce mouvement alimente l'urbanisation et la main-d'œuvre des usines.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi des milliers d'Irlandais ont immigré au Canada vers 1847</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi des milliers d'Irlandais ont immigré au Canada vers 1847</td><td class="col-note">De nombreux Irlandais immigrent à cause de la Grande Famine en Irlande. La maladie de la pomme de terre provoque la misère et des déplacements massifs. Plusieurs arrivent au port de Québec dans des conditions très difficiles et contribuent à la main-d'œuvre ouvrière.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quel rôle jouaient les immigrants dans les usines canadiennes</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quel rôle jouaient les immigrants dans les usines canadiennes</td><td class="col-note">Les immigrants forment une partie importante de la main-d'œuvre urbaine. Ils occupent souvent des emplois peu qualifiés, mal payés et exigeants. Leur présence permet aux usines de disposer d'une main-d'œuvre abondante.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.6 -->
+  <div class="unit" id="u6">
+    <div class="unit-header" onclick="toggleUnit('u6')">
+      <span class="unit-title">Unité 1.6 — Vers la fédération canadienne</span>
+      <span class="unit-count" id="c-u6">0 / 7</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.6 — Vers la fédération canadienne</div>
+      <div class="section">
+        <div class="section-label">Grande Coalition et conférences</div>
+        <div class="pdf-section-label">Grande Coalition et conférences</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la Grande Coalition et qui la formait</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la Grande Coalition et qui la formait</td><td class="col-note">La Grande Coalition (1864) est une alliance politique qui réunit Macdonald, Cartier et George Brown pour sortir de l'impasse politique. Malgré leurs divergences, ils s'entendent sur la nécessité d'une nouvelle structure politique, ce qui mène aux conférences préparant la fédération.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quelles crises ont poussé les politiciens à s'unir</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quelles crises ont poussé les politiciens à s'unir</td><td class="col-note">Trois crises : politique (instabilité ministérielle et blocages entre les deux sections), économique (fin prochaine du traité de réciprocité et besoin d'un marché intérieur), militaire (tensions avec les États-Unis et raids féniens).</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la Rep by Pop et pourquoi George Brown la réclamait</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la Rep by Pop et pourquoi George Brown la réclamait</td><td class="col-note">La Rep by Pop (représentation proportionnelle à la population) est réclamée par Brown parce que le Haut-Canada, devenu plus peuplé, veut plus de députés. Cela inquiète les Canadiens français. Le fédéralisme apparaît comme solution pour concilier représentation et protection provinciale.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les Féniens et pourquoi ils menaçaient les colonies</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les Féniens et pourquoi ils menaçaient les colonies</td><td class="col-note">Les Féniens sont des nationalistes irlandais aux États-Unis qui attaquent les colonies britanniques pour faire pression sur le Royaume-Uni. Leurs raids créent un sentiment d'insécurité et poussent les colonies à envisager une défense commune.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je connais les trois conférences menant à la fédération</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je connais les trois conférences menant à la fédération</td><td class="col-note">Charlottetown (1864) : discussion élargie à une union générale. Québec (1864) : adoption des 72 résolutions définissant les bases du régime fédéral. Londres (1866-1867) : finalisation et adoption par le Parlement britannique.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qui a été décidé à chaque conférence</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qui a été décidé à chaque conférence</td><td class="col-note">Charlottetown : élargissement du projet aux colonies du centre. Québec : 72 résolutions définissant le partage des pouvoirs. Londres : finalisation du texte qui deviendra l'AANB. Ces étapes montrent que la fédération est le résultat de négociations entre élites politiques.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les 72 résolutions</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les 72 résolutions</td><td class="col-note">Les 72 résolutions sont les principes adoptés à la conférence de Québec (1864). Elles définissent les bases du futur régime fédéral (partage des pouvoirs, structure des institutions) et servent de modèle à l'AANB de 1867.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.7 -->
+  <div class="unit" id="u7">
+    <div class="unit-header" onclick="toggleUnit('u7')">
+      <span class="unit-title">Unité 1.7 — L'Acte de l'Amérique du Nord britannique</span>
+      <span class="unit-count" id="c-u7">0 / 10</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.7 — L'Acte de l'Amérique du Nord britannique</div>
+      <div class="section">
+        <div class="section-label">Structure du fédéralisme canadien</div>
+        <div class="pdf-section-label">Structure du fédéralisme canadien</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais en quelle année l'AANB est entré en vigueur</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais en quelle année l'AANB est entré en vigueur</td><td class="col-note">L'AANB entre en vigueur le 1er juillet 1867. Cette date marque la création du Dominion du Canada et la naissance du régime fédéral canadien. C'est un repère central dans l'histoire politique canadienne.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je connais les quatre provinces fondatrices du Canada</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je connais les quatre provinces fondatrices du Canada</td><td class="col-note">Les quatre provinces fondatrices sont le Québec, l'Ontario, le Nouveau-Brunswick et la Nouvelle-Écosse. Le Québec correspond à l'ancien Bas-Canada et l'Ontario à l'ancien Haut-Canada.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est un Dominion</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est un Dominion</td><td class="col-note">Un Dominion est une entité politique autonome à l'intérieur de l'Empire britannique. Le Canada gère ses affaires internes, mais demeure lié au Royaume-Uni pour les affaires extérieures. Le terme montre que le Canada n'est pas encore pleinement indépendant en 1867.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les champs de compétence fédéraux et provinciaux</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les champs de compétence fédéraux et provinciaux</td><td class="col-note">Les champs de compétence sont les domaines de responsabilité attribués à chaque ordre de gouvernement. Le fédéral s'occupe notamment de la défense, du commerce, de la monnaie, des Autochtones et du droit criminel. Les provinces s'occupent de l'éducation, de la santé, des institutions municipales et du droit civil.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je peux donner des exemples de pouvoirs fédéraux et provinciaux</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je peux donner des exemples de pouvoirs fédéraux et provinciaux</td><td class="col-note">Fédéral : défense, commerce, monnaie, affaires autochtones, droit criminel. Provincial : éducation, santé, institutions municipales, ressources locales, droit civil. Ces exemples permettent de comprendre le fédéralisme concrètement.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le pouvoir résiduaire</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le pouvoir résiduaire</td><td class="col-note">Le pouvoir résiduaire désigne les pouvoirs non attribués clairement aux provinces dans la Constitution. Dans l'AANB, ils reviennent au gouvernement fédéral, ce qui renforce Ottawa et explique les tensions fédérales-provinciales.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le droit de désaveu</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le droit de désaveu</td><td class="col-note">Le droit de désaveu permet au gouvernement fédéral d'annuler une loi provinciale. Il montre que le fédéralisme de 1867 favorise Ottawa. Les provinces contestent progressivement ce pouvoir comme une atteinte à leur autonomie.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la Chambre des communes et comment ses membres sont élus</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la Chambre des communes et comment ses membres sont élus</td><td class="col-note">La Chambre des communes est la chambre élue du Parlement fédéral. Ses députés sont choisis par les électeurs dans des circonscriptions selon la représentation par population. Elle joue un rôle central dans l'adoption des lois.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Territoire du Dominion du Canada</div>
+        <div class="pdf-section-label">Territoire du Dominion du Canada</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais que le Québec conserve son Code civil d'inspiration française</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais que le Québec conserve son Code civil d'inspiration française</td><td class="col-note">Le Québec conserve un Code civil inspiré de la tradition juridique française, touchant la propriété, la famille et les contrats. Cette continuité maintient une particularité importante et explique pourquoi certains Canadiens français acceptent la fédération.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais comment les revenus étaient répartis entre le fédéral et les provinces</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment les revenus étaient répartis entre le fédéral et les provinces</td><td class="col-note">L'AANB donne au fédéral les principales sources de revenus (droits de douane et d'accise). Les provinces disposent de revenus plus limités et reçoivent des subventions. Cette répartition renforce Ottawa et crée des tensions avec les provinces.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.8 -->
+  <div class="unit" id="u8">
+    <div class="unit-header" onclick="toggleUnit('u8')">
+      <span class="unit-title">Unité 1.8 — Le premier soulèvement des Métis</span>
+      <span class="unit-count" id="c-u8">0 / 10</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.8 — Le premier soulèvement des Métis</div>
+      <div class="section">
+        <div class="section-label">Soulèvements des Métis (1er soulèvement, 1869-1870)</div>
+        <div class="pdf-section-label">Soulèvements des Métis (1er soulèvement, 1869-1870)</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais qui sont les Métis</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui sont les Métis</td><td class="col-note">Les Métis sont issus d'unions entre Autochtones et Européens, surtout dans l'Ouest. Ils développent une culture distincte avec leur langue, leurs traditions et leur organisation sociale, vivant de la chasse au bison, du commerce et de l'agriculture dans la région de la rivière Rouge.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi le gouvernement canadien a acheté la Terre de Rupert en 1869</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi le gouvernement canadien a acheté la Terre de Rupert en 1869</td><td class="col-note">Le Canada achète la Terre de Rupert pour étendre son territoire vers l'Ouest, développer la colonisation et empêcher l'influence américaine. Cette acquisition se fait sans consulter suffisamment les Métis qui y habitent.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les Métis se sont soulevés à la rivière Rouge</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les Métis se sont soulevés à la rivière Rouge</td><td class="col-note">Les Métis craignent de perdre leurs terres, leurs droits et leur mode de vie. Les arpenteurs et colons arrivent sans tenir compte des formes de propriété locales. Le soulèvement est une défense politique et territoriale.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais qui est Louis Riel et quel rôle il a joué</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui est Louis Riel et quel rôle il a joué</td><td class="col-note">Louis Riel est un chef métis qui dirige la résistance et organise un gouvernement provisoire pour négocier avec Ottawa. Il défend les droits linguistiques, religieux et territoriaux des Métis. Son rôle est central dans la création du Manitoba.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est un gouvernement provisoire</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est un gouvernement provisoire</td><td class="col-note">Un gouvernement provisoire est un gouvernement temporaire en attendant une solution permanente. Les Métis en créent un pour parler au nom de la population et négocier les conditions d'entrée du territoire dans la fédération. Cela montre qu'ils cherchent une reconnaissance politique.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais comment le soulèvement s'est terminé et quels droits ont été reconnus aux Métis</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment le soulèvement s'est terminé et quels droits ont été reconnus aux Métis</td><td class="col-note">Le soulèvement mène à la création du Manitoba en 1870. Des garanties sont accordées (droits linguistiques, religieux, scolaires, terres). Toutefois plusieurs promesses sont mal appliquées et beaucoup de Métis sont marginalisés par la suite.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Loi sur les Indiens</div>
+        <div class="pdf-section-label">Loi sur les Indiens</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais en quelle année la Loi sur les Indiens a été adoptée</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais en quelle année la Loi sur les Indiens a été adoptée</td><td class="col-note">La Loi sur les Indiens est adoptée en 1876. Elle encadre la vie des Premières Nations sous l'autorité fédérale et impose un régime de contrôle et d'assimilation aux conséquences profondes.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quels droits les Premières Nations ont perdus avec cette loi</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quels droits les Premières Nations ont perdus avec cette loi</td><td class="col-note">La loi limite l'autonomie politique des nations autochtones. Elle impose des règles sur le statut, les conseils de bande, les réserves et l'administration des communautés. Elle réduit la capacité des nations à se gouverner selon leurs propres traditions.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les traités numérotés et ce qu'ils impliquaient</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les traités numérotés et ce qu'ils impliquaient</td><td class="col-note">Les traités numérotés sont des ententes entre le Canada et plusieurs nations autochtones de l'Ouest. Le gouvernement obtient l'accès aux terres pour la colonisation et le chemin de fer. En échange, il promet des réserves, des aides ou des paiements. Ces traités sont souvent interprétés différemment par chaque partie.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les pensionnats autochtones et pourquoi ils ont été mis en place</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les pensionnats autochtones et pourquoi ils ont été mis en place</td><td class="col-note">Les pensionnats assimilent les enfants autochtones à la société eurocanadienne chrétienne en les éloignant de leur famille, langue et culture. Le gouvernement et les Églises veulent transformer les modes de vie autochtones. Cette politique cause des traumatismes profonds et durables.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.9 -->
+  <div class="unit" id="u9">
+    <div class="unit-header" onclick="toggleUnit('u9')">
+      <span class="unit-title">Unité 1.9 — La Politique nationale et le 2e soulèvement des Métis</span>
+      <span class="unit-count" id="c-u9">0 / 9</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.9 — La Politique nationale et le 2e soulèvement des Métis</div>
+      <div class="section">
+        <div class="section-label">Politique nationale</div>
+        <div class="pdf-section-label">Politique nationale</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le scandale du Pacifique et quelles en ont été les conséquences</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le scandale du Pacifique et quelles en ont été les conséquences</td><td class="col-note">Le scandale du Pacifique est une affaire de financement politique liée au chemin de fer transcontinental. Le gouvernement Macdonald est accusé d'avoir reçu de l'argent d'entrepreneurs en échange d'avantages. Cela entraîne la démission de Macdonald en 1873.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi une crise économique mondiale a frappé le Canada en 1873</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi une crise économique mondiale a frappé le Canada en 1873</td><td class="col-note">La crise de 1873 touche plusieurs pays industrialisés et frappe aussi le Canada (baisse des investissements, difficultés commerciales, chômage). Cette situation encourage le gouvernement conservateur à proposer une politique économique plus protectionniste.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je connais les trois volets de la Politique nationale de Macdonald</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je connais les trois volets de la Politique nationale de Macdonald</td><td class="col-note">Les trois volets : tarifs douaniers protecteurs (protéger les industries), chemin de fer transcontinental (relier le territoire et faciliter le commerce), colonisation de l'Ouest (peupler et exploiter les Prairies).</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est un tarif douanier et quel était son objectif</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est un tarif douanier et quel était son objectif</td><td class="col-note">Un tarif douanier est une taxe sur les produits importés. Il rend les produits étrangers plus chers pour favoriser ceux fabriqués au Canada. L'objectif est de protéger les industries canadiennes et de stimuler la production intérieure.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la compagnie du Canadien Pacifique et quand le chemin de fer a été achevé</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la compagnie du Canadien Pacifique et quand le chemin de fer a été achevé</td><td class="col-note">La compagnie du Canadien Pacifique construit le chemin de fer transcontinental reliant l'Est et l'Ouest, achevé en 1885. Son rôle est central dans l'unification économique et politique du Canada.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quel était l'objectif de la colonisation de l'Ouest</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quel était l'objectif de la colonisation de l'Ouest</td><td class="col-note">La colonisation vise à peupler les Prairies, développer l'agriculture, empêcher l'expansion américaine et créer un marché intérieur pour les produits industriels de l'Est. Elle entre en conflit avec les droits des Métis et des Premières Nations.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Deuxième soulèvement des Métis (1885)</div>
+        <div class="pdf-section-label">Deuxième soulèvement des Métis (1885)</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les Métis se sont soulevés une deuxième fois en 1885</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les Métis se sont soulevés une deuxième fois en 1885</td><td class="col-note">Les Métis se soulèvent parce que le gouvernement tarde à répondre à leurs pétitions concernant leurs terres et droits. L'arrivée de colons, du chemin de fer et de l'administration canadienne transforme leur territoire. Le soulèvement exprime une résistance à l'expansion.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais comment le gouvernement a répondu au soulèvement de 1885</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment le gouvernement a répondu au soulèvement de 1885</td><td class="col-note">Ottawa envoie des troupes militaires, facilitées par le chemin de fer. La résistance est vaincue à Batoche. Cette réponse montre la volonté du gouvernement d'imposer son autorité sur l'Ouest.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi Louis Riel a été pendu et quelles ont été les réactions</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi Louis Riel a été pendu et quelles ont été les réactions</td><td class="col-note">Riel est condamné pour trahison et pendu en 1885. Au Canada anglais, il est vu comme un rebelle. Au Québec, il est perçu comme un défenseur des droits des Métis catholiques francophones. Sa pendaison ravive le nationalisme canadien-français et les tensions.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.10 -->
+  <div class="unit" id="u10">
+    <div class="unit-header" onclick="toggleUnit('u10')">
+      <span class="unit-title">Unité 1.10 — Les transformations du monde rural au Québec</span>
+      <span class="unit-count" id="c-u10">0 / 8</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.10 — Les transformations du monde rural au Québec</div>
+      <div class="section">
+        <div class="section-label">Agriculture</div>
+        <div class="pdf-section-label">Agriculture</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi l'industrie laitière est devenue importante à partir des années 1870</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi l'industrie laitière est devenue importante à partir des années 1870</td><td class="col-note">La demande pour le beurre, le fromage et le lait augmente dans les villes et à l'exportation. Les agriculteurs se spécialisent dans la production laitière, mieux adaptée à certaines régions du Québec. Cela transforme l'économie rurale et favorise les beurreries, crémeries et fromageries.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que sont les beurreries, crémeries et fromageries</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que sont les beurreries, crémeries et fromageries</td><td class="col-note">Ce sont des établissements où le lait est transformé en beurre, crème et fromage en plus grande quantité, permettant une meilleure mise en marché. Ils montrent que l'agriculture devient plus spécialisée et liée au marché.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Migrations</div>
+        <div class="pdf-section-label">Migrations</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les campagnes québécoises se vidaient</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les campagnes québécoises se vidaient</td><td class="col-note">Les campagnes se vident à cause du surpeuplement rural, du manque de terres disponibles et de l'épuisement de certaines terres. Plusieurs familles ne peuvent plus assurer un avenir économique à tous leurs enfants, rendant les emplois industriels ou l'émigration aux États-Unis attirants.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais vers où migraient les Canadiens français qui quittaient la campagne</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais vers où migraient les Canadiens français qui quittaient la campagne</td><td class="col-note">Ils se dirigent vers les villes québécoises (Montréal), vers de nouvelles régions de colonisation, ou vers les États-Unis (Nouvelle-Angleterre). Ces migrations modifient la société québécoise et inquiètent les élites religieuses et politiques.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la Nouvelle-Angleterre et pourquoi des Canadiens français s'y installaient</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la Nouvelle-Angleterre et pourquoi des Canadiens français s'y installaient</td><td class="col-note">La Nouvelle-Angleterre est une région du nord-est des États-Unis (Massachusetts, Rhode Island, etc.). Les Canadiens français s'y installent pour travailler dans les usines textiles. Les salaires et emplois disponibles attirent les familles rurales. Cette émigration massive alimente la crainte d'assimilation.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Colonisation intérieure</div>
+        <div class="pdf-section-label">Colonisation intérieure</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais qui est le curé Labelle et quel était son rôle</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui est le curé Labelle et quel était son rôle</td><td class="col-note">Le curé Antoine Labelle encourage les Canadiens français à coloniser les Laurentides plutôt que d'émigrer aux États-Unis. Il voit la colonisation comme un moyen de préserver la foi, la langue et la famille. Son action illustre le lien entre Église, nationalisme de survivance et occupation du territoire.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi la colonisation intérieure était un succès limité</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi la colonisation intérieure était un succès limité</td><td class="col-note">La colonisation est limitée parce que plusieurs nouvelles terres sont difficiles à cultiver, éloignées des marchés et mal desservies. Les familles y vivent souvent dans des conditions précaires. Les emplois industriels aux États-Unis demeurent plus attirants pour plusieurs.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.11 -->
+  <div class="unit" id="u11">
+    <div class="unit-header" onclick="toggleUnit('u11')">
+      <span class="unit-title">Unité 1.11 — Les conséquences de l'industrialisation</span>
+      <span class="unit-count" id="c-u11">0 / 10</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.11 — Les conséquences de l'industrialisation</div>
+      <div class="section">
+        <div class="section-label">Urbanisation</div>
+        <div class="pdf-section-label">Urbanisation</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est l'urbanisation</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est l'urbanisation</td><td class="col-note">L'urbanisation est l'augmentation de la population vivant dans les villes. Elle est liée à l'industrialisation. Les villes grandissent souvent plus vite que les services publics, transformant l'habitation, le travail et les conditions de vie.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les usines s'installaient près des cours d'eau et des voies ferrées</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les usines s'installaient près des cours d'eau et des voies ferrées</td><td class="col-note">Les usines s'installent près des cours d'eau pour l'énergie hydraulique et le transport. Elles se placent aussi près des voies ferrées pour recevoir les matières premières et expédier les produits finis. Cette localisation relie géographie et économie.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Conditions de travail et de vie</div>
+        <div class="pdf-section-label">Conditions de travail et de vie</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les femmes et les enfants travaillaient aussi en usine</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les femmes et les enfants travaillaient aussi en usine</td><td class="col-note">Les familles ouvrières ont besoin de plusieurs revenus pour survivre. Les employeurs les embauchent aussi parce qu'ils peuvent les payer moins cher que les hommes. Leur travail est souvent répétitif, dangereux et mal rémunéré.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quelles étaient les conditions de vie dans les quartiers ouvriers</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quelles étaient les conditions de vie dans les quartiers ouvriers</td><td class="col-note">Les quartiers ouvriers sont surpeuplés, mal ventilés et peu desservis. Les logements sont petits, l'accès à l'eau potable ou aux égouts est limité. Les familles vivent près des usines dans un environnement pollué, accentuant les maladies et les inégalités.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quels problèmes sanitaires touchaient les quartiers ouvriers</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quels problèmes sanitaires touchaient les quartiers ouvriers</td><td class="col-note">Pollution, épidémies, eau contaminée, absence d'égouts suffisants. La densité facilite la propagation des maladies. Les services d'hygiène se développent plus lentement que la croissance urbaine.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais comment vivaient les bourgeois par rapport aux ouvriers</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment vivaient les bourgeois par rapport aux ouvriers</td><td class="col-note">La bourgeoisie habite des quartiers confortables et dispose de meilleurs revenus. Les ouvriers subissent longues heures, bas salaires et logements insalubres. Cette comparaison illustre les clivages sociaux créés par l'industrialisation.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Mouvement ouvrier</div>
+        <div class="pdf-section-label">Mouvement ouvrier</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est un syndicat</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est un syndicat</td><td class="col-note">Un syndicat est une organisation de travailleurs qui défend leurs intérêts (salaires, heures de travail, conditions). Il permet aux ouvriers d'agir collectivement face aux employeurs. Il apparaît comme réponse aux abus du capitalisme industriel.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais en quelle année les syndicats ont été légalisés au Canada</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais en quelle année les syndicats ont été légalisés au Canada</td><td class="col-note">Les syndicats sont légalisés au Canada en 1872. Cette légalisation reconnaît le droit des travailleurs à s'organiser et marque une étape dans l'histoire du mouvement ouvrier.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est une grève</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est une grève</td><td class="col-note">Une grève est un arrêt collectif du travail pour faire pression sur l'employeur (meilleurs salaires, conditions, réduction du temps de travail). Elle illustre les tensions entre ouvriers et patrons dans la société industrielle.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.12 -->
+  <div class="unit" id="u12">
+    <div class="unit-header" onclick="toggleUnit('u12')">
+      <span class="unit-title">Unité 1.12 — La domination de l'Église catholique</span>
+      <span class="unit-count" id="c-u12">0 / 7</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.12 — La domination de l'Église catholique dans la société québécoise</div>
+      <div class="section">
+        <div class="section-label">Dualisme confessionnel et enseignement</div>
+        <div class="pdf-section-label">Dualisme confessionnel et enseignement</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais comment les institutions sociales étaient organisées selon la religion</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment les institutions sociales étaient organisées selon la religion</td><td class="col-note">Les institutions sont séparées selon la confession : catholiques et protestants ont leurs propres réseaux d'écoles, d'hôpitaux et d'œuvres sociales. Cette organisation donne un rôle central aux Églises et reflète la société québécoise du 19e siècle.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais comment l'éducation était divisée entre catholiques et protestants</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment l'éducation était divisée entre catholiques et protestants</td><td class="col-note">L'éducation est organisée par commissions scolaires confessionnelles séparées. Cette division influence les programmes, la langue et l'accès à l'éducation, contribuant à maintenir des communautés distinctes.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les anglophones protestants avaient un meilleur taux d'alphabétisation</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les anglophones protestants avaient un meilleur taux d'alphabétisation</td><td class="col-note">Les institutions scolaires protestantes sont mieux financées et orientées vers la formation commerciale. Les francophones catholiques, surtout ruraux, fréquentent moins longtemps l'école. Ces différences reflètent des inégalités sociales, économiques et institutionnelles.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais que l'enseignement était réservé aux garçons de milieux aisés</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais que l'enseignement était réservé aux garçons de milieux aisés</td><td class="col-note">L'accès à l'enseignement supérieur est limité aux garçons issus de familles aisées. Les filles et les milieux populaires y ont beaucoup moins accès. Cette réalité montre les inégalités de sexe et de classe.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi l'enseignement francophone différait de l'enseignement anglophone</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi l'enseignement francophone différait de l'enseignement anglophone</td><td class="col-note">L'enseignement francophone catholique est classique et religieux (professions libérales, clergé). L'enseignement anglophone protestant est davantage lié au commerce et aux sciences. Ces différences contribuent aux écarts économiques entre les communautés.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.13 -->
+  <div class="unit" id="u13">
+    <div class="unit-header" onclick="toggleUnit('u13')">
+      <span class="unit-title">Unité 1.13 — L'émergence du féminisme</span>
+      <span class="unit-count" id="c-u13">0 / 8</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.13 — L'émergence du féminisme</div>
+      <div class="section">
+        <div class="section-label">Statuts juridique et politique</div>
+        <div class="pdf-section-label">Statuts juridique et politique</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le Code civil de 1866 et ce qu'il imposait aux femmes</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le Code civil de 1866 et ce qu'il imposait aux femmes</td><td class="col-note">Le Code civil de 1866 codifie les règles de la vie privée, famille, biens et contrats. Pour les femmes mariées, il confirme une forte dépendance juridique envers le mari : peu de contrôle sur leurs biens, leur salaire ou certaines décisions légales.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que signifie être sous tutelle pour une femme au 19e siècle</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que signifie être sous tutelle pour une femme au 19e siècle</td><td class="col-note">Être sous tutelle signifie qu'une femme mariée n'est pas pleinement autonome juridiquement. Son mari exerce une autorité légale sur ses biens et décisions. Elle ne peut pas toujours signer des contrats, gérer son salaire ou agir seule devant la loi.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quels droits les femmes n'avaient pas</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quels droits les femmes n'avaient pas</td><td class="col-note">Les femmes sont exclues du vote, ont une capacité limitée à signer des contrats, et contrôlent difficilement leurs biens ou leur salaire une fois mariées. Ces restrictions expliquent l'apparition des revendications féministes.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Secteurs d'activité et communautés religieuses féminines</div>
+        <div class="pdf-section-label">Secteurs d'activité et communautés religieuses féminines</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais quel rôle social était assigné aux femmes au 19e siècle</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quel rôle social était assigné aux femmes au 19e siècle</td><td class="col-note">Les femmes sont surtout associées au rôle d'épouse, de mère et de gardienne du foyer. La société valorise leur participation à la famille, à la religion et aux œuvres de charité. Cette répartition limite leur accès au pouvoir politique et économique.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi la vie religieuse offrait une alternative pour certaines femmes</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi la vie religieuse offrait une alternative pour certaines femmes</td><td class="col-note">La vie religieuse permet à certaines femmes d'accéder à une forme d'autonomie : les religieuses enseignent, soignent, administrent des institutions dans un cadre socialement accepté. Pour celles qui ne se marient pas, c'est une voie reconnue.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais quels services les communautés religieuses féminines offraient</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais quels services les communautés religieuses féminines offraient</td><td class="col-note">Éducation, santé, assistance aux pauvres, accueil des orphelins, soins aux personnes vulnérables. Leur contribution est importante dans la société québécoise et renforce l'influence de l'Église.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Organisations féminines</div>
+        <div class="pdf-section-label">Organisations féminines</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est le féminisme</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est le féminisme</td><td class="col-note">Le féminisme est un mouvement qui réclame l'égalité entre femmes et hommes. Au 19e siècle, il porte sur l'accès à l'éducation, la reconnaissance juridique, les droits économiques et, progressivement, le droit de vote.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1.14 -->
+  <div class="unit" id="u14">
+    <div class="unit-header" onclick="toggleUnit('u14')">
+      <span class="unit-title">Unité 1.14 — Les relations fédérales-provinciales</span>
+      <span class="unit-count" id="c-u14">0 / 7</span>
+      <span class="unit-chevron">▼</span>
+    </div>
+    <div class="unit-body">
+      <div class="pdf-unit-title">1.14 — Les relations fédérales-provinciales</div>
+      <div class="section">
+        <div class="section-label">Champs de compétence et conférence interprovinciale</div>
+        <div class="pdf-section-label">Champs de compétence et conférence interprovinciale</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi les provinces contestaient l'utilisation du droit de désaveu</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi les provinces contestaient l'utilisation du droit de désaveu</td><td class="col-note">Les provinces contestent le droit de désaveu parce qu'il permet à Ottawa d'intervenir dans des décisions relevant des assemblées provinciales. Elles y voient une menace à leur autonomie et au respect de leurs champs de compétence.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais qui est Honoré Mercier et pourquoi il est important</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais qui est Honoré Mercier et pourquoi il est important</td><td class="col-note">Honoré Mercier est premier ministre du Québec et défenseur de l'autonomie provinciale. Il cherche à unir les provinces contre la domination fédérale. Son action est liée à la relance du nationalisme canadien-français après la pendaison de Riel.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est la conférence interprovinciale de 1887 et ce qu'elle réclamait</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est la conférence interprovinciale de 1887 et ce qu'elle réclamait</td><td class="col-note">La conférence interprovinciale de 1887, organisée par Mercier, réunit des premiers ministres pour réclamer un meilleur respect des compétences provinciales et une plus grande autonomie. Elle montre que les relations fédérales-provinciales sont un enjeu politique majeur.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais ce qu'est l'autonomie provinciale</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce qu'est l'autonomie provinciale</td><td class="col-note">L'autonomie provinciale est l'idée que les provinces doivent exercer librement les pouvoirs que la Constitution leur attribue. Elle s'oppose à une vision trop centralisée. Au Québec, elle sert à défendre la langue, la culture, l'éducation et les institutions propres à la province.</td></tr></table>
+      </div>
+
+      <div class="section">
+        <div class="section-label">Écoles catholiques hors Québec</div>
+        <div class="pdf-section-label">Écoles catholiques hors Québec</div>
+        <div class="check-item"><input type="checkbox"><label>Je sais ce que la loi du Manitoba (1890) faisait aux écoles catholiques francophones</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais ce que la loi du Manitoba (1890) faisait aux écoles catholiques francophones</td><td class="col-note">La loi du Manitoba de 1890 abolit le financement public des écoles catholiques et francophones, remettant en question les droits reconnus à la création du Manitoba. Elle provoque une crise et alimente le sentiment que les minorités franco-catholiques sont menacées hors Québec.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais pourquoi le gouvernement fédéral a refusé d'intervenir dans ces cas</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais pourquoi le gouvernement fédéral a refusé d'intervenir dans ces cas</td><td class="col-note">Ottawa hésite ou refuse d'intervenir pour éviter des tensions politiques entre provinces et communautés linguistiques. L'éducation relève des compétences provinciales. Ce refus révèle les limites du fédéralisme pour protéger les minorités.</td></tr></table>
+
+        <div class="check-item"><input type="checkbox"><label>Je sais comment ces événements ont alimenté le nationalisme canadien-français</label><span class="priority-badge badge-essentiel">Essentiel</span></div>
+        <table class="note-table"><tr class="note-row"><td class="col-enonce">Je sais comment ces événements ont alimenté le nationalisme canadien-français</td><td class="col-note">Les crises scolaires renforcent l'idée que les francophones catholiques sont vulnérables dans le Canada anglophone. Au Québec, plusieurs y voient la preuve que leurs droits ne sont pas protégés. Ces événements alimentent la solidarité canadienne-française et le nationalisme.</td></tr></table>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+// ── TOGGLE UNIT ──
+function toggleUnit(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// ── TOGGLE CHECKBOX ──
+function applyCheck(item) {
+  const cb = item.querySelector('input[type="checkbox"]');
+  item.classList.toggle('checked', cb.checked);
+  const noteRow = item.nextElementSibling?.querySelector('.note-row');
+  if (noteRow) noteRow.classList.toggle('to-print', cb.checked);
+  updateCounts();
+}
+
+// Event delegation — handles clicks on the div or the label
+document.addEventListener('click', function(e) {
+  const item = e.target.closest('.check-item');
+  if (!item) return;
+  // If click was directly on the checkbox, let the browser handle it, then sync
+  if (e.target.type === 'checkbox') {
+    applyCheck(item);
+    return;
+  }
+  // Click anywhere else on the row: toggle the checkbox manually
+  const cb = item.querySelector('input[type="checkbox"]');
+  cb.checked = !cb.checked;
+  applyCheck(item);
+});
+
+// ── COUNTS & PROGRESS ──
+const UNIT_IDS = ['u1','u2','u3','u4','u5','u6','u7','u8','u9','u10','u11','u12','u13','u14'];
+const UNIT_TOTALS = {
+  u1:14, u2:11, u3:10, u4:13, u5:12, u6:7, u7:10,
+  u8:10, u9:9, u10:8, u11:10, u12:7, u13:8, u14:7
+};
+
+function updateCounts() {
+  let total = 0;
+  let checked = 0;
+  UNIT_IDS.forEach(id => {
+    const unit = document.getElementById(id);
+    const all = unit.querySelectorAll('.check-item input[type="checkbox"]').length;
+    const done = unit.querySelectorAll('.check-item input[type="checkbox"]:checked').length;
+    checked += done;
+    total += all;
+    document.getElementById('c-' + id).textContent = done + ' / ' + all;
+  });
+  document.getElementById('count').textContent = checked;
+  const pct = total > 0 ? (checked / total) * 100 : 0;
+  document.getElementById('progressFill').style.width = pct + '%';
+}
+
+// ── GENERATE PDF ──
+function generatePDF() {
+  const checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked').length;
+  if (checked === 0) {
+    alert('Coche d\'abord les notions que tu ne maîtrises pas, puis clique sur Générer.');
+    return;
+  }
+  window.print();
+}
+
+// ── RESET ──
+function resetAll() {
+  if (!confirm('Réinitialiser toutes les cases?')) return;
+  document.querySelectorAll('.check-item').forEach(item => {
+    const cb = item.querySelector('input[type="checkbox"]');
+    cb.checked = false;
+    item.classList.remove('checked');
+    const noteRow = item.nextElementSibling?.querySelector('.note-row');
+    if (noteRow) noteRow.classList.remove('to-print');
+  });
+  updateCounts();
+}
+
+// Init
+updateCounts();
+</script>
+</body>
+</html>
