@@ -31,6 +31,109 @@ body {
   font-size: 15px;
   line-height: 1.65;
 }
+
+.ident-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: rgba(28, 43, 58, 0.88);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.ident-overlay.open { display: flex; }
+.ident-card {
+  width: min(520px, 100%);
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 16px 50px rgba(0,0,0,0.28);
+  padding: 24px 26px 22px;
+}
+.ident-card h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.45rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.ident-card p {
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+  line-height: 1.45;
+  margin-bottom: 18px;
+}
+.ident-grid {
+  display: grid;
+  gap: 12px;
+}
+.ident-field label {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 4px;
+}
+.ident-field input {
+  width: 100%;
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 1rem;
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+  background: #fbfaf8;
+}
+.ident-field input:focus {
+  outline: 2px solid var(--accent-lt);
+  border-color: var(--accent);
+  background: #fff;
+}
+.ident-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+.ident-error {
+  display: none;
+  color: var(--warn);
+  font-size: 0.86rem;
+  margin-top: 10px;
+}
+.ident-error.open { display: block; }
+.student-strip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+.student-strip strong { color: #fff; font-weight: 600; }
+.btn-small {
+  font-size: 0.68rem;
+  padding: 4px 9px;
+  letter-spacing: 0.04em;
+}
+.autosave-note {
+  margin-top: -16px;
+  margin-bottom: 24px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--success);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 9px 12px;
+}
+.pdf-student-info {
+  display: none;
+}
+
 .screen-header {
   background: var(--ink);
   padding: 24px 32px 18px;
@@ -238,10 +341,16 @@ body {
   .counter { width: 100%; margin-left: 0; }
 }
 
+@media (max-width: 640px) {
+  .ident-card { padding: 20px 18px; }
+  .ident-actions { justify-content: stretch; }
+  .ident-actions .btn { flex: 1; }
+}
+
 @media print {
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   body { background: #fff; font-size: 10.5pt; color: #000; }
-  .screen-header, .progress-bar, .intro, .unit-header, .section-label, .check-item, .priority-badge, .screen-note { display: none !important; }
+  .screen-header, .progress-bar, .intro, .autosave-note, .ident-overlay, .unit-header, .section-label, .check-item, .priority-badge, .screen-note { display: none !important; }
   .main { padding: 0; max-width: 100%; }
   .unit { border: none; box-shadow: none; margin-bottom: 0; }
   .unit-body { display: block !important; }
@@ -250,6 +359,8 @@ body {
   .note-row { display: none; }
   .note-row.to-print { display: table-row !important; }
   .pdf-header { display: block !important; margin-bottom: 18pt; }
+  .pdf-student-info { display: block !important; margin: 8pt 0 10pt; padding: 6pt 8pt; border: 0.7pt solid #bbb; background: #f7f7f7; font-size: 9.5pt; line-height: 1.5; }
+  .pdf-student-info strong { display: inline-block; min-width: 58pt; }
   .pdf-unit-title {
     display: block !important;
     font-family: 'Playfair Display', serif;
@@ -286,9 +397,40 @@ body {
 </style>
 </head>
 <body>
+
+<div class="ident-overlay" id="identOverlay" aria-modal="true" role="dialog">
+  <div class="ident-card">
+    <h2>Identification de l’élève</h2>
+    <p>Ces informations seront ajoutées au guide d’étude imprimé. La progression sera conservée automatiquement dans ce navigateur.</p>
+    <div class="ident-grid">
+      <div class="ident-field">
+        <label for="firstName">Prénom</label>
+        <input id="firstName" type="text" autocomplete="given-name">
+      </div>
+      <div class="ident-field">
+        <label for="lastName">Nom</label>
+        <input id="lastName" type="text" autocomplete="family-name">
+      </div>
+      <div class="ident-field">
+        <label for="groupName">Groupe</label>
+        <input id="groupName" type="text" autocomplete="off">
+      </div>
+    </div>
+    <div class="ident-error" id="identError">Remplis les trois champs avant de commencer.</div>
+    <div class="ident-actions">
+      <button class="btn btn-primary" type="button" onclick="saveIdentity()">Commencer</button>
+    </div>
+  </div>
+</div>
+
 <header class="screen-header">
   <h1>Checklist de révision annuelle — Chapitre 1</h1>
   <p class="subtitle">HQC404 · Période 1840-1896 · Histoire du Québec et du Canada</p>
+  <div class="student-strip">
+    <span>Élève : <strong id="studentNameDisplay">—</strong></span>
+    <span>Groupe : <strong id="studentGroupDisplay">—</strong></span>
+    <button class="btn btn-ghost btn-small" type="button" onclick="openIdentity(true)">Modifier</button>
+  </div>
   <div class="header-actions">
     <button class="btn btn-primary" onclick="generatePDF()">📄 Générer mon guide d'étude</button>
     <button class="btn btn-ghost" onclick="resetAll()">Réinitialiser</button>
@@ -299,8 +441,9 @@ body {
 <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
 <main class="main">
   <div class="intro">
-    <strong>Comment utiliser ce guide :</strong> lis chaque énoncé. Si tu ne maîtrises pas la notion, <strong>coche la case</strong>. Une fois ta lecture terminée, clique sur <em>Générer mon guide d'étude</em> pour obtenir un document contenant seulement la matière à revoir.
+    <strong>Comment utiliser ce guide :</strong> lis chaque énoncé. Si tu ne maîtrises pas la notion, <strong>coche la case</strong>. La note de cours apparaît aussitôt. Une fois ta lecture terminée, clique sur <em>Générer mon guide d'étude</em> pour obtenir un document contenant seulement la matière à revoir.
   </div>
+  <div class="autosave-note" id="autosaveNote">Progression sauvegardée automatiquement dans ce navigateur.</div>
   <div class="pdf-header">
     <div style="font-family:'Playfair Display',serif; font-size:16pt; font-weight:600; color:#1c2b3a; margin-bottom:4pt;">
       Guide d'étude personnalisé — Chapitre 1
@@ -310,6 +453,11 @@ body {
     </div>
     <div style="font-size:9pt; color:#888; border-bottom:1pt solid #ccc; padding-bottom:6pt; margin-bottom:12pt;">
       HQC404 · Histoire du Québec et du Canada · Notions à revoir
+    </div>
+    <div class="pdf-student-info">
+      <div><strong>Prénom :</strong> <span id="pdfFirstName"></span></div>
+      <div><strong>Nom :</strong> <span id="pdfLastName"></span></div>
+      <div><strong>Groupe :</strong> <span id="pdfGroupName"></span></div>
     </div>
   </div>
 
@@ -670,7 +818,56 @@ document.addEventListener('click', function(e) {
   applyCheck(item);
 });
 const UNIT_IDS = ['u1','u2','u3','u4','u5','u6','u7','u8','u9','u10'];
-const STORAGE_KEY = 'hqc404-ch1-revision-annuelle';
+const STORAGE_KEY = 'hqc404-ch1-revision-annuelle-checks';
+const IDENTITY_KEY = 'hqc404-ch1-revision-annuelle-identity';
+
+function getIdentity() {
+  try {
+    return JSON.parse(localStorage.getItem(IDENTITY_KEY)) || {};
+  } catch(e) {
+    return {};
+  }
+}
+function hasIdentity() {
+  const data = getIdentity();
+  return !!(data.firstName && data.lastName && data.groupName);
+}
+function openIdentity(force = false) {
+  const data = getIdentity();
+  document.getElementById('firstName').value = data.firstName || '';
+  document.getElementById('lastName').value = data.lastName || '';
+  document.getElementById('groupName').value = data.groupName || '';
+  document.getElementById('identError').classList.remove('open');
+  if (force || !hasIdentity()) {
+    document.getElementById('identOverlay').classList.add('open');
+    setTimeout(() => document.getElementById('firstName').focus(), 50);
+  }
+}
+function saveIdentity() {
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName = document.getElementById('lastName').value.trim();
+  const groupName = document.getElementById('groupName').value.trim();
+  if (!firstName || !lastName || !groupName) {
+    document.getElementById('identError').classList.add('open');
+    return;
+  }
+  localStorage.setItem(IDENTITY_KEY, JSON.stringify({ firstName, lastName, groupName }));
+  document.getElementById('identOverlay').classList.remove('open');
+  renderIdentity();
+}
+function renderIdentity() {
+  const data = getIdentity();
+  const fullName = [data.firstName, data.lastName].filter(Boolean).join(' ') || '—';
+  document.getElementById('studentNameDisplay').textContent = fullName;
+  document.getElementById('studentGroupDisplay').textContent = data.groupName || '—';
+  document.getElementById('pdfFirstName').textContent = data.firstName || '';
+  document.getElementById('pdfLastName').textContent = data.lastName || '';
+  document.getElementById('pdfGroupName').textContent = data.groupName || '';
+}
+document.getElementById('identOverlay').addEventListener('keydown', function(e) {
+  if (e.key === 'Enter') saveIdentity();
+});
+
 function updateCounts() {
   let total = 0;
   let checked = 0;
@@ -687,15 +884,20 @@ function updateCounts() {
   document.getElementById('progressFill').style.width = pct + '%';
 }
 function generatePDF() {
+  if (!hasIdentity()) {
+    openIdentity(true);
+    return;
+  }
   const checked = document.querySelectorAll('.check-item input[type="checkbox"]:checked').length;
   if (checked === 0) {
     alert("Coche d’abord les notions que tu veux inclure dans ton guide, puis clique sur Générer.");
     return;
   }
+  renderIdentity();
   window.print();
 }
 function resetAll() {
-  if (!confirm("Réinitialiser toutes les cases ?")) return;
+  if (!confirm("Réinitialiser toutes les cases cochées ? L’identification de l’élève sera conservée.")) return;
   document.querySelectorAll('.check-item').forEach(item => {
     const cb = item.querySelector('input[type="checkbox"]');
     cb.checked = false;
@@ -732,7 +934,9 @@ function loadState() {
 }
 createScreenNotes();
 loadState();
+renderIdentity();
 updateCounts();
+openIdentity(false);
 </script>
 </body>
 </html>
